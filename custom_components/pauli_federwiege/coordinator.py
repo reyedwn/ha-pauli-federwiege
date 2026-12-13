@@ -17,6 +17,7 @@ from bleak_retry_connector import (
 
 from homeassistant.components import bluetooth
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
@@ -24,6 +25,7 @@ from .const import (
     DEVICE_INFO_CHARACTERISTICS,
     DOMAIN,
     NOTIFY_KEYS,
+    REFRESH_AFTER_WRITE,
 )
 
 if TYPE_CHECKING:
@@ -137,6 +139,33 @@ class PauliCoordinator(DataUpdateCoordinator[dict[str, str]]):
                 self.async_set_updated_data({**(self.data or {}), key: value})
 
         return _handle
+
+    # ------------------------------------------------------------------ write
+    async def async_write(self, key: str, value: str) -> None:
+        """Write an ASCII value to one characteristic, then re-read soon."""
+        uuid = CHARACTERISTICS[key]
+        async with self._lock:
+            try:
+                client = await self._async_ensure_connected()
+                await client.write_gatt_char(uuid, value.encode("ascii"), response=True)
+                _LOGGER.debug("Wrote %s = %r", key, value)
+            except (BleakError, TimeoutError) as err:
+                await self._async_disconnect_locked()
+                raise HomeAssistantError(
+                    f"Federwiege nicht erreichbar ({key} = {value}): {err}"
+                ) from err
+            finally:
+                if not self.keep_connected:
+                    await self._async_disconnect_locked()
+        # optimistic update, the real value follows with the next read
+        self.async_set_updated_data({**(self.data or {}), key: value})
+        self.config_entry.async_create_background_task(
+            self.hass, self._async_delayed_refresh(), f"{DOMAIN} refresh after write"
+        )
+
+    async def _async_delayed_refresh(self) -> None:
+        await asyncio.sleep(REFRESH_AFTER_WRITE)
+        await self.async_request_refresh()
 
     # -------------------------------------------------------------- disconnect
     @callback

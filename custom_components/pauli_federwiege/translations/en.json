@@ -61,6 +61,21 @@
       "alert": {
         "name": "Safety stop (unconfirmed)"
       }
+    },
+    "switch": {
+      "swing": {
+        "name": "Swing"
+      }
+    },
+    "number": {
+      "level_control": {
+        "name": "Set level"
+      }
+    },
+    "button": {
+      "restart": {
+        "name": "Start again"
+      }
     }
   }
 }

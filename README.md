@@ -1,7 +1,8 @@
-# Pauli & Co Federwiege – Home Assistant (Beta 0.1.0b2)
+# Pauli & Co Federwiege – Home Assistant (Beta 0.2.0b1)
 
 Inoffizielle Custom Integration für den Motor **Pauli & CO pure** (Bluetooth LE).
-Diese Beta **liest nur**: Sie schickt keine Befehle an den Motor.
+Die Integration liest alle Werte und kann den Motor **starten/stoppen** und die **Stufe** einstellen.
+Geschrieben wird nur auf „Motor läuft“ (`1`/`0`) und „Stufe“ (begrenzt auf 1–12).
 
 ## Installation über den Marketplace (HACS)
 
@@ -30,6 +31,17 @@ ESPHome-Bluetooth-Proxy. Der Proxy muss Verbindungen erlauben
 | Abfrageintervall | 60 s | Wie oft alle Werte neu gelesen werden. Ist die Verbindung nicht dauerhaft, verbindet sich HA nur kurz und trennt danach wieder. |
 
 Wenn du die App weiter nutzen willst: dauerhafte Verbindung aus und Intervall z. B. 300 s.
+
+## Bedienung
+
+| Entität | Wirkung |
+|---|---|
+| Schalter **Schwingen** | an = Start (`1`), aus = Stopp (`0`) |
+| Regler **Stufe einstellen** | Stufe 1–12 setzen (12 ist der höchste bisher gesehene Wert) |
+| Knopf **Start wiederholen** | schickt den Startbefehl noch einmal |
+
+Wie in der App startet die Wiege manchmal nicht beim ersten Anlauf, sondern macht nur eine
+Auf-und-ab-Bewegung, obwohl der Motor „läuft“ meldet. Dann **Start wiederholen** drücken.
 
 ## Entitäten
 

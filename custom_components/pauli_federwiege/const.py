@@ -1,9 +1,9 @@
 """Constants for the Pauli & Co Federwiege integration.
 
 All values the motor exposes are ASCII strings (e.g. b"100").
-The meaning of most characteristics is an educated guess from a first
-read-only GATT dump (firmware 2.5, hardware 1.7) and still needs to be
-confirmed. This beta only reads – it never writes to the motor.
+Battery, level, timer and running are confirmed on firmware 2.5 / hardware
+1.7; the rest is still a guess. Writes go only to 'running' ("1"/"0") and
+'level' (within LEVEL_MIN..LEVEL_MAX).
 """
 
 from __future__ import annotations
@@ -17,6 +17,13 @@ DEFAULT_KEEP_CONNECTED = True
 DEFAULT_SCAN_INTERVAL = 60  # seconds
 MIN_SCAN_INTERVAL = 10
 MAX_SCAN_INTERVAL = 3600
+
+# Allowed range for writing the level. 12 is the highest value seen so far;
+# raise LEVEL_MAX only once the app's real maximum is known.
+LEVEL_MIN = 1
+LEVEL_MAX = 12
+# After a write, read everything back this many seconds later.
+REFRESH_AFTER_WRITE = 3
 
 # key -> characteristic UUID (values read on every update)
 CHARACTERISTICS: dict[str, str] = {

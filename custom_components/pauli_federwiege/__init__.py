@@ -14,7 +14,13 @@ from .const import (
 )
 from .coordinator import PauliCoordinator
 
-PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.NUMBER,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 PauliConfigEntry = ConfigEntry[PauliCoordinator]
 

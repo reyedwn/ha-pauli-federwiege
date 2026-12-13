@@ -61,6 +61,21 @@
       "alert": {
         "name": "Sicherheitsstopp (unbestätigt)"
       }
+    },
+    "switch": {
+      "swing": {
+        "name": "Schwingen"
+      }
+    },
+    "number": {
+      "level_control": {
+        "name": "Stufe einstellen"
+      }
+    },
+    "button": {
+      "restart": {
+        "name": "Start wiederholen"
+      }
     }
   }
 }
