@@ -18,10 +18,10 @@ DEFAULT_SCAN_INTERVAL = 60  # seconds
 MIN_SCAN_INTERVAL = 10
 MAX_SCAN_INTERVAL = 3600
 
-# Allowed range for writing the level. 12 is the highest value seen so far;
-# raise LEVEL_MAX only once the app's real maximum is known.
-LEVEL_MIN = 1
-LEVEL_MAX = 12
+# Allowed range for writing the level. 10 is the motor's lowest level;
+# 16 is the chosen upper limit for now.
+LEVEL_MIN = 10
+LEVEL_MAX = 16
 # After a write, read everything back this many seconds later.
 REFRESH_AFTER_WRITE = 3
 
