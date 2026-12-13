@@ -1,0 +1,19 @@
+{
+  "domain": "pauli_federwiege",
+  "name": "Pauli & Co Federwiege",
+  "bluetooth": [
+    {
+      "local_name": "Pauli & CO*",
+      "connectable": true
+    }
+  ],
+  "codeowners": ["@reyedwn"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/reyedwn/ha-pauli-federwiege",
+  "issue_tracker": "https://github.com/reyedwn/ha-pauli-federwiege/issues",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0b1"
+}

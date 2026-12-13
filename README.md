@@ -1,0 +1,66 @@
+# Pauli & Co Federwiege – Home Assistant (Beta 0.1.0b1)
+
+Inoffizielle Custom Integration für den Motor **Pauli & CO pure** (Bluetooth LE).
+Diese Beta **liest nur**: Sie schickt keine Befehle an den Motor.
+
+## Installation über den Marketplace (HACS)
+
+1. **Marketplace → ⋮ → Benutzerdefinierte Repositories**
+2. Repository `https://github.com/reyedwn/ha-pauli-federwiege`, Typ **Integration**
+3. „Pauli & Co Federwiege“ installieren, Home Assistant neu starten.
+
+## Manuelle Installation
+
+1. Den Ordner `custom_components/pauli_federwiege` nach `/config/custom_components/` auf
+   deinen Home-Assistant-Server kopieren (z. B. per Samba-, SSH- oder File-Editor-App).
+2. Home Assistant neu starten.
+3. Pauli-App auf dem Handy schließen (der Motor erlaubt nur **eine** Verbindung).
+4. Die Wiege sollte unter **Einstellungen → Geräte & Dienste** als „Entdeckt“ auftauchen.
+   Sonst: **Integration hinzufügen → Pauli & Co Federwiege**.
+
+Home Assistant erreicht den Motor über einen lokalen Bluetooth-Adapter oder einen
+ESPHome-Bluetooth-Proxy. Der Proxy muss Verbindungen erlauben
+(`bluetooth_proxy: active: true`) und in Reichweite der Wiege stehen.
+
+## Optionen (Zahnrad an der Integration)
+
+| Option | Standard | Wirkung |
+|---|---|---|
+| Verbindung dauerhaft halten | an | Live-Werte per Notification. Die Pauli-App kommt dann nicht an den Motor. |
+| Abfrageintervall | 60 s | Wie oft alle Werte neu gelesen werden. Ist die Verbindung nicht dauerhaft, verbindet sich HA nur kurz und trennt danach wieder. |
+
+Wenn du die App weiter nutzen willst: dauerhafte Verbindung aus und Intervall z. B. 300 s.
+
+## Entitäten
+
+| Entität | Characteristic | Erster gelesener Wert | Status |
+|---|---|---|---|
+| Akku (%) | `b2ecc691…` | 100 | vermutet |
+| Stufe | `600441c1…` | 10 → 11 → 12 | vermutet |
+| Timer Restzeit | `04eb84ff…` | 7165 s | vermutet |
+| Timer Dauer | `ca1b497a…` | 7200 s | vermutet |
+| Motor läuft | `b206b37f…` | 1 | vermutet |
+| Sicherheitsstopp | `dd4254fd…` | 0 | vermutet |
+| Status c804 (roh) | `c804b020…` | 1 | unbekannt |
+| Einstellung 24f7 (roh) | `24f76ad3…` | 1,5,11 | unbekannt |
+| Wert 5244 (roh) | `5244aab8…` | 100 | unbekannt |
+| Wert a4fe (roh) | `a4feaf2d…` | 75 | unbekannt |
+
+Jede Entität hat die Attribute `raw` (Rohwert) und `uuid`. So lässt sich im Verlauf
+nachvollziehen, welcher Wert sich bei welcher Aktion ändert.
+
+## Debug-Log
+
+```yaml
+logger:
+  logs:
+    custom_components.pauli_federwiege: debug
+```
+
+Oder in der UI: Integration → ⋮ → **Debug-Protokollierung aktivieren**.
+
+## Hilfsskripte (macOS)
+
+- `ble_scan.py` – BLE-Geräte in der Nähe auflisten
+- `ble_gatt.py` – Services/Characteristics des Motors auslesen (nur lesend)
+- `gatt_result.txt` – erster Dump (Firmware 2.5, Hardware 1.7)

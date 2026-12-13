@@ -1,0 +1,44 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the Pauli & Co motor to add. Close the Pauli app first – the motor accepts only one Bluetooth connection at a time.",
+        "data": { "address": "Device" }
+      },
+      "bluetooth_confirm": {
+        "description": "Add {name}? Close the Pauli app first – the motor accepts only one Bluetooth connection at a time."
+      }
+    },
+    "abort": {
+      "already_configured": "This motor is already configured.",
+      "no_devices_found": "No Pauli & Co motor found. Switch it on, close the Pauli app and make sure a Bluetooth adapter or proxy is in range."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "keep_connected": "Keep connection open (live updates, Pauli app is blocked)",
+          "scan_interval": "Update interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": { "name": "Battery" },
+      "level": { "name": "Level (unconfirmed)" },
+      "timer_remaining": { "name": "Timer remaining (unconfirmed)" },
+      "timer_total": { "name": "Timer duration (unconfirmed)" },
+      "status": { "name": "Status c804 (raw)" },
+      "setting_24f7": { "name": "Setting 24f7 (raw)" },
+      "value_5244": { "name": "Value 5244 (raw)" },
+      "value_a4fe": { "name": "Value a4fe (raw)" }
+    },
+    "binary_sensor": {
+      "running": { "name": "Motor running (unconfirmed)" },
+      "alert": { "name": "Safety stop (unconfirmed)" }
+    }
+  }
+}

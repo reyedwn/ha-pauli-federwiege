@@ -1,0 +1,56 @@
+Verbinde mit 95A8CC30-F288-6EB1-0C40-0676561AA120
+
+SERVICE 5bee211b-fd32-4c89-975d-1a6c02f3437c  (Unknown)
+  CHAR b2ecc691-88af-46c5-8979-c3883fc2283e  handle=41  [notify,read]  (Unknown)
+      value: 31 30 30  |100|
+      DESC 00002902-0000-1000-8000-00805f9b34fb (Client Characteristic Configuration)
+  CHAR c804b020-9d55-44c7-b1ef-469bbd0042ec  handle=44  [notify,read]  (Unknown)
+      value: 31  |1|
+      DESC 00002902-0000-1000-8000-00805f9b34fb (Client Characteristic Configuration)
+
+SERVICE c1a8fbf1-bbcb-4de8-ac90-a2584b0ef284  (Unknown)
+  CHAR b206b37f-e7ab-4e5b-abd3-ad608f84b7f6  handle=56  [notify,read,write]  (Unknown)
+      value: 31  |1|
+      DESC 00002902-0000-1000-8000-00805f9b34fb (Client Characteristic Configuration)
+  CHAR dd4254fd-cd9d-4a82-b16d-93934f35a6e3  handle=59  [notify,read,write]  (Unknown)
+      value: 30  |0|
+      DESC 00002902-0000-1000-8000-00805f9b34fb (Client Characteristic Configuration)
+
+SERVICE 3b886a9a-e55b-4b8a-8710-5c657371412f  (Unknown)
+  CHAR 04eb84ff-a86d-4695-92e5-588701d83ed5  handle=71  [read,write]  (Unknown)
+      value: 37 31 36 35  |7165|
+  CHAR ca1b497a-fa83-4810-be34-d217001e307f  handle=73  [read,write]  (Unknown)
+      value: 37 32 30 30  |7200|
+
+SERVICE d7c0dd24-ff2c-4736-a6fa-ce9687593542  (Unknown)
+  CHAR 600441c1-fd6a-40a8-ba02-8acd479d0fc1  handle=86  [notify,read,write]  (Unknown)
+      value: 31 30  |10|
+
+SERVICE c4156a37-244b-4bd9-8720-ef152e0d2a1a  (Unknown)
+  CHAR 24f76ad3-2ad6-4d70-bb93-9d7fd5f691c9  handle=101  [read,write]  (Unknown)
+      value: 31 2c 35 2c 31 31  |1,5,11|
+  CHAR 5244aab8-b4a5-48c6-838d-fd447247e3b8  handle=103  [read,write]  (Unknown)
+      value: 31 30 30  |100|
+  CHAR a4feaf2d-f0ae-4598-aa82-3f7c860e38a9  handle=105  [read,write]  (Unknown)
+      value: 37 35  |75|
+
+SERVICE 0000180a-0000-1000-8000-00805f9b34fb  (Device Information)
+  CHAR 00002a29-0000-1000-8000-00805f9b34fb  handle=116  [read]  (Manufacturer Name String)
+      value: 50 61 75 6c 69 20 26 20 43 6f 20 4d 61 6e 75 66 61 6b 74 75 72 20 47 6d 62 48  |Pauli & Co Manufaktur GmbH|
+  CHAR 00002a24-0000-1000-8000-00805f9b34fb  handle=118  [read]  (Model Number String)
+      value: 70 75 72 65  |pure|
+  CHAR 00002a27-0000-1000-8000-00805f9b34fb  handle=120  [read]  (Hardware Revision String)
+      value: 31 2e 37  |1.7|
+  CHAR 00002a26-0000-1000-8000-00805f9b34fb  handle=122  [read]  (Firmware Revision String)
+      value: 32 2e 35  |2.5|
+Abonniert: b2ecc691-88af-46c5-8979-c3883fc2283e
+Abonniert: c804b020-9d55-44c7-b1ef-469bbd0042ec
+Abonniert: b206b37f-e7ab-4e5b-abd3-ad608f84b7f6
+Abonniert: dd4254fd-cd9d-4a82-b16d-93934f35a6e3
+notify error 600441c1-fd6a-40a8-ba02-8acd479d0fc1 Failed to update the notification status for characteristic 86: Error Domain=CBATTErrorDomain Code=10 "The attribute could not be found." UserInfo={NSLocalizedDescription=The attribute could not be found.}
+
+Höre 30s auf Benachrichtigungen – jetzt gern am Motor Stufe ändern/Start/Stopp drücken …
+[ 18.44s] NOTIFY b2ecc691-88af-46c5-8979-c3883fc2283e: 31 30 30  |100|
+[ 19.96s] NOTIFY 600441c1-fd6a-40a8-ba02-8acd479d0fc1: 31 31  |11|
+[ 26.83s] NOTIFY 600441c1-fd6a-40a8-ba02-8acd479d0fc1: 31 32  |12|
+exit=0
