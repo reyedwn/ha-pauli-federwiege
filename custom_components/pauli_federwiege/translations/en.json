@@ -4,7 +4,9 @@
     "step": {
       "user": {
         "description": "Choose the Pauli & Co motor to add. Close the Pauli app first – the motor accepts only one Bluetooth connection at a time.",
-        "data": { "address": "Device" }
+        "data": {
+          "address": "Device"
+        }
       },
       "bluetooth_confirm": {
         "description": "Add {name}? Close the Pauli app first – the motor accepts only one Bluetooth connection at a time."
@@ -27,18 +29,38 @@
   },
   "entity": {
     "sensor": {
-      "battery": { "name": "Battery" },
-      "level": { "name": "Level (unconfirmed)" },
-      "timer_remaining": { "name": "Timer remaining (unconfirmed)" },
-      "timer_total": { "name": "Timer duration (unconfirmed)" },
-      "status": { "name": "Status c804 (raw)" },
-      "setting_24f7": { "name": "Setting 24f7 (raw)" },
-      "value_5244": { "name": "Value 5244 (raw)" },
-      "value_a4fe": { "name": "Value a4fe (raw)" }
+      "battery": {
+        "name": "Battery"
+      },
+      "level": {
+        "name": "Level"
+      },
+      "timer_remaining": {
+        "name": "Timer remaining"
+      },
+      "timer_total": {
+        "name": "Timer duration"
+      },
+      "status": {
+        "name": "Status c804 (raw)"
+      },
+      "setting_24f7": {
+        "name": "Setting 24f7 (raw)"
+      },
+      "value_5244": {
+        "name": "Value 5244 (raw)"
+      },
+      "value_a4fe": {
+        "name": "Value a4fe (raw)"
+      }
     },
     "binary_sensor": {
-      "running": { "name": "Motor running (unconfirmed)" },
-      "alert": { "name": "Safety stop (unconfirmed)" }
+      "running": {
+        "name": "Motor running"
+      },
+      "alert": {
+        "name": "Safety stop (unconfirmed)"
+      }
     }
   }
 }

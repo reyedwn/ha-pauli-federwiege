@@ -4,7 +4,9 @@
     "step": {
       "user": {
         "description": "Wähle den Pauli-&-Co-Motor aus. Schließe vorher die Pauli-App – der Motor erlaubt nur eine Bluetooth-Verbindung gleichzeitig.",
-        "data": { "address": "Gerät" }
+        "data": {
+          "address": "Gerät"
+        }
       },
       "bluetooth_confirm": {
         "description": "{name} hinzufügen? Schließe vorher die Pauli-App – der Motor erlaubt nur eine Bluetooth-Verbindung gleichzeitig."
@@ -27,18 +29,38 @@
   },
   "entity": {
     "sensor": {
-      "battery": { "name": "Akku" },
-      "level": { "name": "Stufe (unbestätigt)" },
-      "timer_remaining": { "name": "Timer Restzeit (unbestätigt)" },
-      "timer_total": { "name": "Timer Dauer (unbestätigt)" },
-      "status": { "name": "Status c804 (roh)" },
-      "setting_24f7": { "name": "Einstellung 24f7 (roh)" },
-      "value_5244": { "name": "Wert 5244 (roh)" },
-      "value_a4fe": { "name": "Wert a4fe (roh)" }
+      "battery": {
+        "name": "Akku"
+      },
+      "level": {
+        "name": "Stufe"
+      },
+      "timer_remaining": {
+        "name": "Timer Restzeit"
+      },
+      "timer_total": {
+        "name": "Timer Dauer"
+      },
+      "status": {
+        "name": "Status c804 (roh)"
+      },
+      "setting_24f7": {
+        "name": "Einstellung 24f7 (roh)"
+      },
+      "value_5244": {
+        "name": "Wert 5244 (roh)"
+      },
+      "value_a4fe": {
+        "name": "Wert a4fe (roh)"
+      }
     },
     "binary_sensor": {
-      "running": { "name": "Motor läuft (unbestätigt)" },
-      "alert": { "name": "Sicherheitsstopp (unbestätigt)" }
+      "running": {
+        "name": "Motor läuft"
+      },
+      "alert": {
+        "name": "Sicherheitsstopp (unbestätigt)"
+      }
     }
   }
 }

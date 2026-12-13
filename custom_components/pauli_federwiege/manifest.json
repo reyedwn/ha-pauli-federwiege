@@ -7,13 +7,17 @@
       "connectable": true
     }
   ],
-  "codeowners": ["@reyedwn"],
+  "codeowners": [
+    "@reyedwn"
+  ],
   "config_flow": true,
-  "dependencies": ["bluetooth_adapters"],
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
   "documentation": "https://github.com/reyedwn/ha-pauli-federwiege",
   "issue_tracker": "https://github.com/reyedwn/ha-pauli-federwiege/issues",
   "integration_type": "device",
   "iot_class": "local_push",
   "requirements": [],
-  "version": "0.1.0b1"
+  "version": "0.1.0b2"
 }

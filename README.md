@@ -1,4 +1,4 @@
-# Pauli & Co Federwiege – Home Assistant (Beta 0.1.0b1)
+# Pauli & Co Federwiege – Home Assistant (Beta 0.1.0b2)
 
 Inoffizielle Custom Integration für den Motor **Pauli & CO pure** (Bluetooth LE).
 Diese Beta **liest nur**: Sie schickt keine Befehle an den Motor.
@@ -33,13 +33,13 @@ Wenn du die App weiter nutzen willst: dauerhafte Verbindung aus und Intervall z.
 
 ## Entitäten
 
-| Entität | Characteristic | Erster gelesener Wert | Status |
+| Entität | Characteristic | Wert / Einheit | Status |
 |---|---|---|---|
-| Akku (%) | `b2ecc691…` | 100 | vermutet |
-| Stufe | `600441c1…` | 10 → 11 → 12 | vermutet |
-| Timer Restzeit | `04eb84ff…` | 7165 s | vermutet |
-| Timer Dauer | `ca1b497a…` | 7200 s | vermutet |
-| Motor läuft | `b206b37f…` | 1 | vermutet |
+| Akku (%) | `b2ecc691…` | 100 | bestätigt |
+| Stufe | `600441c1…` | 10 → 11 → 12 | bestätigt |
+| Timer Restzeit | `04eb84ff…` | Sekunden | bestätigt |
+| Timer Dauer | `ca1b497a…` | 7200 s = 2 h | bestätigt |
+| Motor läuft | `b206b37f…` | 1 = an | bestätigt |
 | Sicherheitsstopp | `dd4254fd…` | 0 | vermutet |
 | Status c804 (roh) | `c804b020…` | 1 | unbekannt |
 | Einstellung 24f7 (roh) | `24f76ad3…` | 1,5,11 | unbekannt |
